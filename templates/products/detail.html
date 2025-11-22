@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-5">
+    {% if product.image %}
+      <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+    {% else %}
+      <img src="https://via.placeholder.com/600x400?text=No+Image" class="img-fluid rounded" alt="no image">
+    {% endif %}
+  </div>
+  <div class="col-md-7">
+    <h2>{{ product.name }}</h2>
+    <p class="text-muted">{{ product.category }}</p>
+    <h4 class="mt-4">Prices</h4>
+    <table class="table">
+      <thead><tr><th>Store</th><th>Price (N$)</th><th>Updated</th></tr></thead>
+      <tbody>
+        {% for p in prices %}
+        <tr class="{% if forloop.first %}table-success{% endif %}">
+          <td>{{ p.store.name }}</td>
+          <td>{{ p.price }}</td>
+          <td>{{ p.updated_at|date:"Y-m-d H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No prices added.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
